@@ -13,15 +13,15 @@ _Updated automatically each trading day by the GitHub Actions workflow._
 _Read the published HTML version at <https://ruicsh.github.io/projects/vallmon>._
 
 <!-- REPORT:START -->
-_As of 2026-12-07 · 56 readings · 2026-09-21 → 2026-12-07_
+_As of 2026-12-08 · 57 readings · 2026-09-21 → 2026-12-08_
 
 ## State
 
-**Equity** — drawdown -5.12%, unchanged for 56 readings (since 2026-09-21).
+**Equity** — drawdown -5.38%, unchanged for 57 readings (since 2026-09-21).
 
-No action. Switch to cash at -15% — a further 9.9 pp.
+No action. Switch to cash at -15% — a further 9.6 pp.
 
-> Window: 56 of 756 readings. The peak is not yet a 756-day peak, so signals are provisional until ~2029-09-16.
+> Window: 57 of 756 readings. The peak is not yet a 756-day peak, so signals are provisional until ~2029-09-15.
 
 ## Signal history
 
@@ -32,9 +32,9 @@ _No state changes yet — the switch has been in **equity** since the first read
 | Metric | Value |
 |--------|-------|
 | Peak (trailing 756d) | 3.7925 (2026-10-06) |
-| Current drawdown | -5.12% |
-| Distance to switch | 9.9 pp |
-| History seen | 56 of 756 readings |
+| Current drawdown | -5.38% |
+| Distance to switch | 9.6 pp |
+| History seen | 57 of 756 readings |
 
 _Rule: switch to cash at or below -15% of the trailing peak; return to equity at or above -5%._
 
@@ -42,16 +42,16 @@ _Rule: switch to cash at or below -15% of the trailing peak; return to equity at
 
 | Metric | Value |
 |--------|-------|
-| Δσ | 1.83 <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
-| Current σ (W=20, ann.) | 26.15% |
-| Baseline μ (N≤90) | 14.32% |
-| Term slope σ10/σ30 | 1.02 (flat) |
-| Latest volume | 8,219,007 units |
+| Δσ | 1.80 <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
+| Current σ (W=20, ann.) | 26.14% |
+| Baseline μ (N≤90) | 14.53% |
+| Term slope σ10/σ30 | 0.93 (contango) |
+| Latest volume | 7,831,423 units |
 | Δσ min / max / median | 0.81 / 2.17 / 1.04 |
 
-**Δσ trend** `▂▂▂▂▂▂▁▁▁▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▄▄▄▄▅▄▄▅▇▇▇█▇▇▇▇▆▆▆` 1.10 → 1.83 (range 0.81–2.17, 56 readings)
+**Δσ trend** `▂▂▂▂▂▂▁▁▁▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▄▄▄▄▅▄▄▅▇▇▇█▇▇▇▇▆▆▆▆` 1.10 → 1.80 (range 0.81–2.17, 57 readings)
 
-**Term structure** (σ ann.): 10d 24.21% · 20d 26.15% · 30d 23.66% · 60d 18.08%
+**Term structure** (σ ann.): 10d 21.80% · 20d 26.14% · 30d 23.49% · 60d 18.06%
 
 _Volatility labels are sticky: a band must hold for 3 readings before the label changes._
 
@@ -59,6 +59,7 @@ _Volatility labels are sticky: a band must hold for 3 readings before the label 
 
 | Date | Close (GBP) | Day % | Drawdown | State | Signal | Δσ | Volatility |
 |------|------------:|------:|---------:|-------|--------|----:|------------|
+| 2026-12-08 | 3.588 | -0.28% <img src="docs/assets/arrow-down.svg" alt="loss" width="12" height="12"> | -5.38% | equity | hold | 1.80 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-07 | 3.599 | -1.19% <img src="docs/assets/arrow-down.svg" alt="loss" width="12" height="12"> | -5.12% | equity | hold | 1.83 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-04 | 3.642 | -1.07% <img src="docs/assets/arrow-down.svg" alt="loss" width="12" height="12"> | -3.97% | equity | hold | 1.85 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-03 | 3.682 | +0.55% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -2.93% | equity | hold | 1.85 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
@@ -78,9 +79,8 @@ _Volatility labels are sticky: a band must hold for 3 readings before the label 
 | 2026-11-13 | 3.659 | -1.00% <img src="docs/assets/arrow-down.svg" alt="loss" width="12" height="12"> | -3.53% | equity | hold | 1.45 | <img src="docs/assets/vol-expanding.svg" alt="expanding" width="19" height="12"> |
 | 2026-11-12 | 3.696 | +0.30% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -2.56% | equity | hold | 1.44 | <img src="docs/assets/vol-expanding.svg" alt="expanding" width="19" height="12"> |
 | 2026-11-11 | 3.684 | +1.70% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -2.85% | equity | hold | 1.48 | <img src="docs/assets/vol-expanding.svg" alt="expanding" width="19" height="12"> |
-| 2026-11-10 | 3.623 | +0.29% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -4.47% | equity | hold | 1.36 | <img src="docs/assets/vol-expanding.svg" alt="expanding" width="19" height="12"> |
 
-_Last 20 of 56 readings. Full series: [data/delta_sigma.csv](data/delta_sigma.csv)._
+_Last 20 of 57 readings. Full series: [data/delta_sigma.csv](data/delta_sigma.csv)._
 
 _How these are computed: [docs/methodology.md](docs/methodology.md)._
 <!-- REPORT:END -->
