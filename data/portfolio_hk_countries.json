@@ -196,6 +196,10 @@
    "country": "Hong Kong",
    "updated": "2026-11-03"
   },
+  "sedol:6388700": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:6391935": {
    "country": "China",
    "updated": "2026-11-03"
@@ -395,6 +399,10 @@
   "sedol:6867748": {
    "country": "Hong Kong",
    "updated": "2026-11-03"
+  },
+  "sedol:6867760": {
+   "country": "Hong Kong",
+   "updated": "2026-12-15"
   },
   "sedol:6903556": {
    "country": "China",
@@ -732,6 +740,10 @@
    "country": "Hong Kong",
    "updated": "2026-11-03"
   },
+  "sedol:B3MPN59": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:B3PZ2V5": {
    "country": "China",
    "updated": "2026-11-03"
@@ -836,6 +848,10 @@
    "country": "China",
    "updated": "2026-11-03"
   },
+  "sedol:B5730Z1": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:B57JY24": {
    "country": "China",
    "updated": "2026-11-03"
@@ -847,6 +863,10 @@
   "sedol:B5B23W2": {
    "country": "Macau",
    "updated": "2026-11-03"
+  },
+  "sedol:B5NRRJ0": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:B5T50H7": {
    "country": "Hong Kong",
@@ -1064,6 +1084,10 @@
    "country": "China",
    "updated": "2026-11-03"
   },
+  "sedol:BGSZJN4": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:BGY6SV2": {
    "country": "China",
    "updated": "2026-11-03"
@@ -1075,6 +1099,10 @@
   "sedol:BH7HM06": {
    "country": "China",
    "updated": "2026-11-03"
+  },
+  "sedol:BHHD4Q4": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:BHR0FS4": {
    "country": "China",
@@ -1091,6 +1119,10 @@
   "sedol:BJ9JY53": {
    "country": "China",
    "updated": "2026-11-03"
+  },
+  "sedol:BJGSS62": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:BJLVDM7": {
    "country": "China",
@@ -1175,6 +1207,10 @@
   "sedol:BKX8X23": {
    "country": "Hong Kong",
    "updated": "2026-11-03"
+  },
+  "sedol:BKY5R76": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:BL6B9P1": {
    "country": "China",
@@ -1316,6 +1352,10 @@
    "country": "China",
    "updated": "2026-11-03"
   },
+  "sedol:BMXLWD0": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:BMXWXT6": {
    "country": "China",
    "updated": "2026-11-03"
@@ -1335,6 +1375,10 @@
   "sedol:BMZC7F8": {
    "country": "China",
    "updated": "2026-11-03"
+  },
+  "sedol:BN12MN2": {
+   "country": "Hong Kong",
+   "updated": "2026-12-15"
   },
   "sedol:BN2BD13": {
    "country": "China",
@@ -1439,6 +1483,10 @@
   "sedol:BP6TX62": {
    "country": "China",
    "updated": "2026-11-03"
+  },
+  "sedol:BP6TX84": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:BP8L269": {
    "country": "China",
@@ -1587,6 +1635,10 @@
   "sedol:BSRJ362": {
    "country": "Hong Kong",
    "updated": "2026-11-03"
+  },
+  "sedol:BSXNPQ2": {
+   "country": "China",
+   "updated": "2026-12-15"
   },
   "sedol:BT9QPW8": {
    "country": "China",
@@ -1772,6 +1824,10 @@
    "country": "China",
    "updated": "2026-11-03"
   },
+  "sedol:BZ169C6": {
+   "country": "China",
+   "updated": "2026-12-15"
+  },
   "sedol:BZ3T5T2": {
    "country": "China",
    "updated": "2026-11-03"
@@ -1791,8 +1847,12 @@
   "sedol:BZBZHK7": {
    "country": "China",
    "updated": "2026-11-03"
+  },
+  "sedol:C09ZW31": {
+   "country": "Hong Kong",
+   "updated": "2026-12-15"
   }
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "version": 1
 }
