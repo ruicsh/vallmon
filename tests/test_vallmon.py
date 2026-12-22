@@ -98,6 +98,46 @@ def test_parse_payload_filters_placeholders():
     assert prices == sorted(prices)
 
 
+def test_parse_payload_interior_null_close_raises():
+    # A provider hole inside the series must not be dropped silently: the
+    # neighbouring sessions would merge into one return (2026-12-18 was null
+    # when the 2026-12-21 reading was computed, corrupting its sigmas).
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), None, None),
+            (_epoch("2026-01-07"), 3.72, 500),
+        ]
+    )
+
+    with pytest.raises(vallmon.FetchError, match="2026-01-06"):
+        vallmon._parse_payload(payload)
+
+
+def test_parse_payload_interior_zero_volume_raises():
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), 3.715, 0),
+            (_epoch("2026-01-07"), 3.72, 500),
+        ]
+    )
+
+    with pytest.raises(vallmon.FetchError, match="2026-01-06"):
+        vallmon._parse_payload(payload)
+
+
+def test_parse_payload_trailing_placeholder_still_discarded():
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), None, None),
+        ]
+    )
+
+    assert vallmon._parse_payload(payload) == [("2026-01-05", 3.71, 1000)]
+
+
 def test_parse_payload_keeps_volume_as_int():
     payload = _chart_payload([(1758172800, 3.71, 12345.0)])
     (day, close, volume), = vallmon._parse_payload(payload)

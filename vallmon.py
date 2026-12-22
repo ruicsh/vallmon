@@ -189,8 +189,11 @@ def _parse_payload(payload, require_volume=True):
     Volume is the number of ETF units traded that session on the exchange.
     Rows with a null close or zero volume are discarded. Yahoo emits a couple
     of zero-volume placeholder bars at the start of a new listing which would
-    otherwise corrupt the returns series. Malformed payloads raise FetchError
-    rather than surfacing as a raw KeyError/IndexError.
+    otherwise corrupt the returns series. A discarded day strictly between
+    kept days is a provider hole, not a placeholder: dropping it would merge
+    two sessions into one return, so it raises FetchError instead. Leading
+    and trailing discarded days stay discarded. Malformed payloads raise
+    FetchError rather than surfacing as a raw KeyError/IndexError.
 
     ``require_volume=False`` keeps bars with no volume, which is what indices
     and some proxies return; the backtest uses it because it only needs closes.
@@ -247,7 +250,22 @@ def _parse_payload(payload, require_volume=True):
         prior = by_day.get(day)
         by_day[day] = (float(close), int(volume or 0) + (prior[1] if prior else 0))
 
-    return [(day, close, units) for day, (close, units) in sorted(by_day.items())]
+    prices = [(day, close, units) for day, (close, units) in sorted(by_day.items())]
+    if prices:
+        seen_days = {
+            datetime.fromtimestamp(ts, tz=tz).date().isoformat() for ts in timestamps
+        }
+        gaps = sorted(
+            day
+            for day in seen_days - by_day.keys()
+            if prices[0][0] < day < prices[-1][0]
+        )
+        if gaps:
+            raise FetchError(
+                "Yahoo Finance returned no usable bar for %s inside the series; "
+                "refusing to treat the neighbouring sessions as consecutive" % ", ".join(gaps)
+            )
+    return prices
 
 
 def drop_partial_bar(prices, now=None):
