@@ -42,16 +42,16 @@ _Rule: switch to cash at or below -15% of the trailing peak; return to equity at
 
 | Metric | Value |
 |--------|-------|
-| Δσ | 1.53 <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
-| Current σ (W=20, ann.) | 24.31% |
-| Baseline μ (N≤90) | 15.87% |
-| Term slope σ10/σ30 | 0.88 (contango) |
+| Δσ | 1.34 <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
+| Current σ (W=20, ann.) | 21.37% |
+| Baseline μ (N≤90) | 16.00% |
+| Term slope σ10/σ30 | 0.81 (contango) |
 | Latest volume | 10,706,125 units |
 | Δσ min / max / median | 0.81 / 2.17 / 1.20 |
 
-**Δσ trend** `▁▁▁▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▄▄▄▄▅▄▄▅▇▇▇█▇▇▇▇▆▆▆▆▅▅▅▅▄▄▅▄▄` 0.96 → 1.53 (range 0.81–2.17, 60 readings)
+**Δσ trend** `▁▁▁▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂▂▃▃▃▃▄▄▄▄▅▄▄▅▇▇▇█▇▇▇▇▆▆▆▆▅▅▅▅▄▄▅▄▃` 0.96 → 1.34 (range 0.81–2.17, 60 readings)
 
-**Term structure** (σ ann.): 10d 21.18% · 20d 24.31% · 30d 24.19% · 60d 19.16%
+**Term structure** (σ ann.): 10d 19.38% · 20d 21.37% · 30d 23.82% · 60d 19.01%
 
 _Volatility labels are sticky: a band must hold for 3 readings before the label changes._
 
@@ -59,7 +59,7 @@ _Volatility labels are sticky: a band must hold for 3 readings before the label 
 
 | Date | Close (GBP) | Day % | Drawdown | State | Signal | Δσ | Volatility |
 |------|------------:|------:|---------:|-------|--------|----:|------------|
-| 2026-12-21 | 3.672 | +0.29% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -3.16% | equity | hold | 1.53 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
+| 2026-12-21 | 3.672 | +0.29% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -3.16% | equity | hold | 1.34 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-18 | 3.662 | +1.44% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -3.44% | equity | hold | 1.52 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-17 | 3.610 | +2.95% <img src="docs/assets/arrow-up.svg" alt="gain" width="12" height="12"> | -4.81% | equity | hold | 1.70 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
 | 2026-12-16 | 3.506 | -0.10% <img src="docs/assets/arrow-down.svg" alt="loss" width="12" height="12"> | -7.54% | equity | hold | 1.57 | <img src="docs/assets/vol-elevated.svg" alt="elevated" width="19" height="12"> |
