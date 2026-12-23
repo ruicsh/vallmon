@@ -127,6 +127,60 @@ def test_parse_payload_interior_zero_volume_raises():
         vallmon._parse_payload(payload)
 
 
+def test_parse_payload_interior_hole_filled_from_stored_bar(capsys):
+    # Yahoo can retroactively null a session already recorded in the CSV
+    # (2026-12-18 and 2026-12-21 did exactly this). Refusing the whole fetch
+    # then blocks every later reading, so the stored bar fills the hole.
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), None, None),
+            (_epoch("2026-01-07"), 3.72, 500),
+        ]
+    )
+
+    prices = vallmon._parse_payload(payload, fallback={"2026-01-06": (3.715, 700)})
+
+    assert prices == [
+        ("2026-01-05", 3.71, 1000),
+        ("2026-01-06", 3.715, 700),
+        ("2026-01-07", 3.72, 500),
+    ]
+    assert "using stored" in capsys.readouterr().err
+
+
+def test_parse_payload_interior_zero_volume_filled_from_stored_bar():
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), 3.715, 0),
+            (_epoch("2026-01-07"), 3.72, 500),
+        ]
+    )
+
+    prices = vallmon._parse_payload(payload, fallback={"2026-01-06": (3.715, 700)})
+
+    assert ("2026-01-06", 3.715, 700) in prices
+
+
+def test_parse_payload_hole_without_stored_bar_still_raises():
+    # A hole with no stored bar is still refused - and only that hole is named.
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), None, None),
+            (_epoch("2026-01-07"), None, None),
+            (_epoch("2026-01-08"), 3.72, 500),
+        ]
+    )
+
+    with pytest.raises(vallmon.FetchError) as excinfo:
+        vallmon._parse_payload(payload, fallback={"2026-01-06": (3.715, 700)})
+    message = str(excinfo.value)
+    assert "2026-01-07" in message
+    assert "2026-01-06" not in message
+
+
 def test_parse_payload_trailing_placeholder_still_discarded():
     payload = _chart_payload(
         [
@@ -221,6 +275,32 @@ def test_fetch_prices_requests_full_history_first(monkeypatch):
     assert "range=%s" % vallmon.YAHOO_RANGE in seen["url"]
     assert "interval=1d" in seen["url"]
     assert vallmon.TICKER in seen["url"]
+
+
+def test_fetch_prices_fills_interior_hole_from_stored_csv(monkeypatch, tmp_path):
+    # The stored CSV is the fallback source for sessions Yahoo has since
+    # nulled, so a retroactive provider hole cannot block later readings.
+    monkeypatch.setattr(vallmon, "CSV_PATH", tmp_path / "delta_sigma.csv")
+    vallmon.save_rows({"2026-01-06": _close_row("2026-01-06", 3.715)})
+    payload = _chart_payload(
+        [
+            (_epoch("2026-01-05"), 3.71, 1000),
+            (_epoch("2026-01-06"), None, None),
+            (_epoch("2026-01-07"), 3.72, 500),
+        ]
+    )
+
+    def fake_urlopen(request, timeout=30):
+        return _FakeResponse(json.dumps(payload).encode())
+
+    monkeypatch.setattr(vallmon.urllib.request, "urlopen", fake_urlopen)
+    prices = vallmon.fetch_prices()
+
+    assert prices == [
+        ("2026-01-05", 3.71, 1000),
+        ("2026-01-06", 3.715, 1000),
+        ("2026-01-07", 3.72, 500),
+    ]
 
 
 def test_fetch_prices_falls_back_when_max_is_served_intraday(monkeypatch):

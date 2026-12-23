@@ -183,7 +183,7 @@ class FetchError(RuntimeError):
     """Raised when price data cannot be fetched, retrieved or parsed."""
 
 
-def _parse_payload(payload, require_volume=True):
+def _parse_payload(payload, require_volume=True, fallback=None):
     """Turn a Yahoo Finance chart payload into a sorted [(iso_date, close, volume)] list.
 
     Volume is the number of ETF units traded that session on the exchange.
@@ -197,6 +197,11 @@ def _parse_payload(payload, require_volume=True):
 
     ``require_volume=False`` keeps bars with no volume, which is what indices
     and some proxies return; the backtest uses it because it only needs closes.
+
+    ``fallback`` maps a date to a stored (close, volume) bar, used when Yahoo
+    has since nulled that session: the stored bar is the session as recorded,
+    so substituting it stops the neighbours merging without blocking every
+    later reading. Holes with no stored bar still raise.
     """
     chart = payload.get("chart") or {}
     error = chart.get("error")
@@ -260,11 +265,29 @@ def _parse_payload(payload, require_volume=True):
             for day in seen_days - by_day.keys()
             if prices[0][0] < day < prices[-1][0]
         )
+        filled = []
+        for day in gaps:
+            stored = (fallback or {}).get(day)
+            if stored is None:
+                continue
+            close, volume = stored
+            if close is None or (require_volume and not volume):
+                continue
+            by_day[day] = (float(close), int(volume or 0))
+            filled.append(day)
+        if filled:
+            print(
+                "warning: Yahoo Finance returned no usable bar for %s inside "
+                "the series; using stored bars for those sessions" % ", ".join(filled),
+                file=sys.stderr,
+            )
+        gaps = [day for day in gaps if day not in by_day]
         if gaps:
             raise FetchError(
                 "Yahoo Finance returned no usable bar for %s inside the series; "
                 "refusing to treat the neighbouring sessions as consecutive" % ", ".join(gaps)
             )
+        prices = [(day, close, units) for day, (close, units) in sorted(by_day.items())]
     return prices
 
 
@@ -340,7 +363,8 @@ def fetch_prices(range_=YAHOO_RANGE, attempts=FETCH_ATTEMPTS, backoff=FETCH_BACK
     Yahoo sometimes serves it at hourly granularity (see YAHOO_RANGE). When the
     response says so, the request is retried with a long bounded range that it
     does serve daily. `_parse_payload` collapses bars by date either way, so a
-    still-intraday response still yields a usable daily series.
+    still-intraday response still yields a usable daily series. Sessions Yahoo
+    has since nulled are filled from their stored bars (see `_parse_payload`).
     """
     payload = _fetch_payload(_chart_url(range_), attempts, backoff)
     if not _is_daily(payload):
@@ -352,7 +376,13 @@ def fetch_prices(range_=YAHOO_RANGE, attempts=FETCH_ATTEMPTS, backoff=FETCH_BACK
                 % (TICKER, _payload_granularity(payload), YAHOO_DAILY_FALLBACK_RANGE),
                 file=sys.stderr,
             )
-    return drop_partial_bar(_parse_payload(payload))
+    fallback = {}
+    for day, row in load_rows().items():
+        close = _as_float(row.get("close"))
+        volume = volume_units(row)
+        if close is not None and volume is not None:
+            fallback[day] = (close, volume)
+    return drop_partial_bar(_parse_payload(payload, fallback=fallback))
 
 
 # --- Metric -----------------------------------------------------------------
